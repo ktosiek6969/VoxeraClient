@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voxera — Play. Create. Explore.</title>
+<meta name="description" content="Welcome to Voxera, a classic multiplayer gaming universe.">
+<style>
+:root {
+    --blue:#0879c9;
+    --dark:#07518d;
+    --cyan:#19a9e8;
+    --orange:#ff9638;
+    --green:#42b86b;
+    --bg:#edf2f6;
+    --border:#d5dfe8;
+    --text:#303b46;
+}
+*{box-sizing:border-box}
+body{
+    margin:0;
+    background:var(--bg);
+    color:var(--text);
+    font-family:Arial,Helvetica,sans-serif;
+    font-size:14px;
+}
+a{text-decoration:none;color:inherit}
+button{font-family:inherit}
+
+/* HEADER */
+.topbar{
+    min-height:64px;
+    background:linear-gradient(100deg,#07518d,#087acb);
+    display:flex;
+    align-items:center;
+    padding:0 max(calc((100% - 1250px)/2),20px);
+    gap:25px;
+    color:white;
+    box-shadow:0 2px 5px #0002;
+}
+.logo{
+    display:flex;
+    align-items:center;
+    gap:9px;
+    white-space:nowrap;
+    color:white;
+}
+.logo-icon{
+    width:38px;height:38px;
+    background:white;
+    color:var(--blue);
+    display:grid;
+    place-items:center;
+    font-size:26px;
+    font-weight:900;
+    border-radius:5px;
+    transform:rotate(-4deg);
+    box-shadow:0 2px 5px #003d7033;
+}
+.logo-text{
+    font-size:25px;
+    font-weight:900;
+    letter-spacing:-1.5px;
+}
+.logo-text span{color:#a8e1ff}
+.nav{
+    display:flex;
+    align-items:center;
+    height:64px;
+}
+.nav a{
+    height:100%;
+    display:flex;
+    align-items:center;
+    padding:0 14px;
+    color:white;
+    font-weight:bold;
+    font-size:13px;
+    transition:.15s;
+}
+.nav a:hover,.nav a.active{background:#004b87}
+.search{
+    margin-left:auto;
+    width:200px;
+    height:32px;
+    border:1px solid #00477f;
+    padding:0 11px;
+    outline:none;
+    border-radius:3px;
+}
+.account-buttons{display:flex;gap:7px}
+.btn{
+    border:1px solid transparent;
+    padding:9px 15px;
+    font-size:13px;
+    font-weight:bold;
+    cursor:pointer;
+    border-radius:3px;
+    transition:.15s;
+}
+.btn-blue{
+    background:#13a5ee;
+    color:white;
+    border-color:#0088d8;
+    box-shadow:0 2px 0 #006bb0;
+}
+.btn-blue:hover{background:#008bdc;transform:translateY(-1px)}
+.btn-orange{
+    background:var(--orange);
+    color:white;
+    border-color:#e77b20;
+    box-shadow:0 2px 0 #bd641b;
+}
+.btn-orange:hover{background:#ee8428}
+.btn-white{
+    background:#f5f5f5;
+    color:#333;
+    border-color:#ccc;
+}
+.btn-white:hover{background:#e7e7e7}
+
+/* LAYOUT */
+.page{
+    max-width:1250px;
+    margin:22px auto;
+    padding:0 15px;
+    display:grid;
+    grid-template-columns:190px minmax(0,1fr);
+    gap:20px;
+}
+.sidebar{
+    background:white;
+    border:1px solid var(--border);
+    height:fit-content;
+    box-shadow:0 1px 2px #00000008;
+}
+.sidebar-title{
+    background:#e9f2f9;
+    color:#28638c;
+    padding:12px;
+    font-weight:bold;
+    border-bottom:1px solid var(--border);
+}
+.sidebar a{
+    display:block;
+    padding:11px 13px;
+    color:#444;
+    text-decoration:none;
+    border-bottom:1px solid #eee;
+}
+.sidebar a:hover{background:#f0f7fc;color:#0066b3}
+.sidebar a.active{
+    background:#e6f3fc;
+    color:#0066b3;
+    font-weight:bold;
+    border-left:3px solid #0066b3;
+}
+.main{min-width:0}
+
+/* HERO */
+.hero{
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(115deg,#07518d 0%,#087acb 60%,#19a9e8 100%);
+    color:white;
+    padding:35px;
+    margin-bottom:18px;
+    border:1px solid #0064a7;
+    min-height:215px;
+    box-shadow:0 3px 8px #00000012;
+}
+.hero:after{
+    content:"V";
+    position:absolute;
+    right:45px;
+    top:-55px;
+    font-size:290px;
+    line-height:1;
+    font-weight:900;
+    color:#ffffff13;
+    transform:rotate(-12deg);
+    pointer-events:none;
+}
+.hero-content{position:relative;z-index:1;max-width:570px}
+.hero-label{
+    display:inline-block;
+    background:#ff9638;
+    color:white;
+    padding:5px 9px;
+    font-size:10px;
+    font-weight:bold;
+    letter-spacing:1px;
+    border-radius:2px;
+    margin-bottom:12px;
+}
+.hero h1{
+    font-size:32px;
+    margin:0 0 10px;
+    letter-spacing:-1px;
+}
+.hero p{
+    color:#e0f3ff;
+    line-height:1.6;
+    margin:0 0 20px;
+    max-width:500px;
+}
+
+/* SECTIONS */
+.section{
+    background:white;
+    border:1px solid var(--border);
+    margin-bottom:18px;
+    box-shadow:0 1px 2px #00000008;
+}
+.section-header{
+    background:#f4f8fb;
+    border-bottom:1px solid var(--border);
+    padding:13px 15px;
+    font-size:15px;
+    font-weight:bold;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+}
+.section-header small{
+    font-size:11px;
+    color:var(--blue);
+    font-weight:normal;
+}
+.section-content{padding:16px}
+
+/* GAMES */
+.games{
+    display:grid;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:17px;
+}
+.game{
+    min-width:0;
+    cursor:pointer;
+    transition:transform .15s;
+}
+.game:hover{transform:translateY(-3px)}
+.game-image{
+    width:100%;
+    aspect-ratio:16/9;
+    object-fit:cover;
+    display:block;
+    background:#ddd;
+    border:1px solid #cbd6df;
+}
+.game-title{
+    font-size:14px;
+    font-weight:bold;
+    margin-top:9px;
+    color:#333;
+}
+.game:hover .game-title{
+    color:#0066b3;
+    text-decoration:underline;
+}
+.game-info{
+    color:#888;
+    font-size:12px;
+    margin-top:5px;
+}
+.game-description{
+    color:#666;
+    font-size:12px;
+    margin-top:6px;
+    line-height:1.4;
+}
+.game-stats{
+    color:#777;
+    font-size:11px;
+    margin-top:8px;
+}
+.online-dot{
+    display:inline-block;
+    width:7px;height:7px;
+    background:#45bd72;
+    border-radius:50%;
+    margin-right:4px;
+}
+
+/* NEWS */
+.news-item{
+    padding:12px 0;
+    border-bottom:1px solid #eee;
+}
+.news-item:last-child{border-bottom:none}
+.news-item strong{display:block;margin-bottom:5px}
+.news-item span{color:#777;line-height:1.5}
+
+/* SIDE CARDS */
+.side-card{
+    background:white;
+    border:1px solid var(--border);
+    margin-bottom:15px;
+}
+.side-card-title{
+    padding:11px;
+    background:#f4f8fb;
+    border-bottom:1px solid var(--border);
+    font-weight:bold;
+}
+.side-card-content{padding:13px;color:#666;line-height:1.5}
+.community-number{
+    font-size:23px;
+    color:var(--blue);
+    font-weight:bold;
+}
+
+/* FOOTER */
+.footer{
+    max-width:1250px;
+    margin:30px auto;
+    padding:18px;
+    border-top:1px solid #ccd7e0;
+    color:#888;
+    font-size:12px;
+    text-align:center;
+}
+.footer a{color:#666;margin:0 8px}
+.footer a:hover{color:var(--blue)}
+
+/* MODAL */
+.modal-bg{
+    display:none;
+    position:fixed;
+    inset:0;
+    background:#0009;
+    z-index:10;
+    justify-content:center;
+    align-items:center;
+    padding:15px;
+}
+.modal{
+    width:370px;
+    max-width:100%;
+    background:white;
+    border:1px solid #aaa;
+    box-shadow:0 4px 20px #0005;
+}
+.modal-header{
+    background:var(--blue);
+    color:white;
+    padding:14px;
+    font-size:16px;
+    font-weight:bold;
+    display:flex;
+    justify-content:space-between;
+}
+.close{cursor:pointer;font-size:20px;line-height:16px}
+.modal-body{padding:20px}
+.modal-body input{
+    width:100%;
+    padding:11px;
+    border:1px solid #ccc;
+    margin:7px 0 13px;
+    font-size:13px;
+}
+.modal-body label{font-weight:bold}
+.modal-body button{width:100%;margin-top:7px}
+.modal-note{
+    font-size:11px;
+    color:#888;
+    line-height:1.5;
+    margin-top:15px;
+}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+    .search{display:none}
+    .page{grid-template-columns:165px minmax(0,1fr)}
+}
+@media(max-width:650px){
+    .topbar{padding:10px 12px;gap:10px;flex-wrap:wrap}
+    .logo-text{font-size:21px}
+    .nav{height:40px;order:3;width:100%;justify-content:center}
+    .nav a{padding:0 10px}
+    .account-buttons{margin-left:auto}
+    .page{display:block;margin-top:12px}
+    .sidebar{margin-bottom:15px}
+    .sidebar a{display:inline-block;border:0;padding:10px}
+    .games{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+    .hero{padding:25px 20px}
+    .hero h1{font-size:26px}
+    .hero:after{right:-40px;font-size:200px}
+}
+@media(max-width:380px){
+    .games{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+    <a class="logo" href="#">
+        <span class="logo-icon">V</span>
+        <span class="logo-text">VOXERA<span>.</span></span>
+    </a>
+
+    <nav class="nav">
+        <a class="active" href="#games">Games</a>
+        <a href="#">Catalog</a>
+        <a href="#">Develop</a>
+        <a href="#">Community</a>
+    </nav>
+
+    <input class="search" type="text" placeholder="Search Voxera">
+
+    <div class="account-buttons">
+        <button class="btn btn-white" onclick="openModal('login')">Login</button>
+        <button class="btn btn-orange" onclick="openModal('register')">Sign Up</button>
+    </div>
+</header>
+
+<div class="page">
+
+<aside class="sidebar">
+    <div class="sidebar-title">Navigation</div>
+    <a class="active" href="#">Home</a>
+    <a href="#games">Games</a>
+    <a href="#">Catalog</a>
+    <a href="#">Avatar</a>
+    <a href="#">Friends</a>
+    <a href="#">Messages</a>
+    <a href="#">Groups</a>
+
+    <div class="sidebar-title">Create</div>
+    <a href="#">Develop</a>
+    <a href="#">My Creations</a>
+
+    <div class="sidebar-title">More</div>
+    <a href="#">About Voxera</a>
+    <a href="#">Community</a>
+</aside>
+
+<main class="main">
+
+<section class="hero">
+    <div class="hero-content">
+        <div class="hero-label">WELCOME TO VOXERA</div>
+        <h1>Play. Create. Explore.</h1>
+        <p>
+            Discover a world of imagination. Play classic-inspired
+            games, meet new friends and create unforgettable adventures.
+        </p>
+        <button class="btn btn-orange" onclick="showGames()">Explore Games</button>
+        <button class="btn btn-white" onclick="openModal('register')">Join Voxera</button>
+    </div>
+</section>
+
+<section class="section" id="games">
+    <div class="section-header">
+        <span>Featured Games</span>
+        <small>See all games →</small>
+    </div>
+    <div class="section-content">
+        <div class="games">
+
+            <div class="game" onclick="playGame('Classic Baseplate')">
+                <img class="game-image"
+                src="https://placehold.co/640x360/65a8d7/ffffff?text=Classic+Baseplate"
+                alt="Classic Baseplate">
+                <div class="game-title">Classic Baseplate</div>
+                <div class="game-info">By Voxera</div>
+                <div class="game-description">Build, explore and have fun on a classic baseplate.</div>
+                <div class="game-stats"><span class="online-dot"></span>Coming soon</div>
+            </div>
+
+            <div class="game" onclick="playGame('Happy Obby')">
+                <img class="game-image"
+                src="https://placehold.co/640x360/74bd78/ffffff?text=Happy+Obby"
+                alt="Happy Obby">
+                <div class="game-title">Happy Obby</div>
+                <div class="game-info">By Voxera</div>
+                <div class="game-description">Jump through obstacles and reach the finish line!</div>
+                <div class="game-stats"><span class="online-dot"></span>Coming soon</div>
+            </div>
+
+            <div class="game" onclick="playGame('Town Hangout')">
+                <img class="game-image"
+                src="https://placehold.co/640x360/b08bd5/ffffff?text=Town+Hangout"
+                alt="Town Hangout">
+                <div class="game-title">Town Hangout</div>
+                <div class="game-info">By Voxera</div>
+                <div class="game-description">Meet people and explore a colorful town.</div>
+                <div class="game-stats"><span class="online-dot"></span>Coming soon</div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section">
+    <div class="section-header">
+        <span>What's New?</span>
+        <small>Announcements</small>
+    </div>
+    <div class="section-content">
+        <div class="news-item">
+            <strong>Welcome to Voxera!</strong>
+            <span>Our new platform is under development. More information coming soon.</span>
+        </div>
+        <div class="news-item">
+            <strong>A classic experience</strong>
+            <span>We are working on bringing back the atmosphere of classic multiplayer games.</span>
+        </div>
+        <div class="news-item">
+            <strong>Voxera Client</strong>
+            <span>Our own desktop client is planned for a future update.</span>
+        </div>
+    </div>
+</section>
+
+</main>
+</div>
+
+<footer class="footer">
+    <div>
+        <a href="#">About</a>
+        <a href="#">Privacy</a>
+        <a href="#">Terms</a>
+        <a href="#">Contact</a>
+    </div>
+    <p>© 2027 Voxera. All rights reserved.</p>
+    <p>Voxera is an independent project and is not affiliated with Roblox Corporation.</p>
+</footer>
+
+<div class="modal-bg" id="modal">
+    <div class="modal">
+        <div class="modal-header">
+            <span id="modalTitle">Login</span>
+            <span class="close" onclick="closeModal()">×</span>
+        </div>
+        <div class="modal-body">
+            <form onsubmit="demoAuth(event)">
+                <label>Username</label>
+                <input type="text" placeholder="Enter username" required>
+                <label>Password</label>
+                <input type="password" placeholder="Enter password" required>
+                <button class="btn btn-blue" type="submit">Continue</button>
+            </form>
+            <div class="modal-note">
+                The Voxera account system is not ready yet.
+                This is currently a visual preview. Do not enter real passwords.
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+function openModal(type){
+    document.getElementById("modalTitle").textContent =
+        type === "login" ? "Login to Voxera" : "Join Voxera";
+    document.getElementById("modal").style.display="flex";
+}
+function closeModal(){
+    document.getElementById("modal").style.display="none";
+}
+function demoAuth(event){
+    event.preventDefault();
+    alert("The Voxera account system is not ready yet!");
+}
+function playGame(name){
+    alert(name+" will be available when the Voxera Client is ready!");
+}
+function showGames(){
+    document.getElementById("games").scrollIntoView({behavior:"smooth"});
+}
+document.getElementById("modal").addEventListener("click",function(event){
+    if(event.target===this) closeModal();
+});
+</script>
+</body>
+</html>
